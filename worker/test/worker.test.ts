@@ -233,7 +233,16 @@ const post = (path: string, body: string, headers?: Record<string, string>) =>
 	call('POST', path, body, headers);
 
 async function keyFor(id: string, fields: Partial<Claims> = {}, signer = privateB64) {
-	const claims: Claims = { app: 'MYAPP', plan: 'pro', email: '', exp: 1, id, fp: '', meta: {}, ...fields };
+	const claims: Claims = {
+		app: 'MYAPP',
+		plan: 'pro',
+		email: '',
+		exp: 1,
+		id,
+		fp: '',
+		meta: {},
+		...fields
+	};
 	return issue(claims, await importPrivateKey(signer));
 }
 
@@ -289,6 +298,26 @@ test('the mail holds the key and nothing a setting smuggles in', () => {
 	const forever = render('MYAPP-KEY', { ...claims, exp: 0 }, {});
 	assert.match(forever.text, /It never expires\./);
 	assert.equal(forever.subject, 'Your MYAPP license key', 'without a name the prefix stands in');
+});
+
+test('a link keeps the parentheses it owns', () => {
+	const claims: Claims = {
+		app: 'MYAPP',
+		plan: 'pro',
+		email: 'a@x.io',
+		exp: 0,
+		id: '',
+		fp: '',
+		meta: {}
+	};
+	const mail = render('MYAPP-KEY', claims, {
+		footer: 'See https://en.wikipedia.org/wiki/Foo_(bar). (Or https://example.com/help.)'
+	});
+	assert.ok(mail.html.includes('href="https://en.wikipedia.org/wiki/Foo_(bar)"'));
+	assert.ok(
+		mail.html.includes('href="https://example.com/help"'),
+		'the ) closing the sentence stays out'
+	);
 });
 
 test('a template of your own is filled in', () => {
@@ -716,7 +745,7 @@ test('licenses hands the dashboard what the worker hands out', async (t) => {
 
 	const cheap = { ...env, INKAN_STRIPE_BY_PRICE: '1' };
 	const byPrices: [string, string[]][] = [];
-	for (let next: string | null = ''; next !== null; ) {
+	for (let next: string | null = ''; next !== null;) {
 		const response = await get('?cursor=' + encodeURIComponent(next), auth, cheap);
 		assert.equal(response.status, 200);
 		const page = (await response.json()) as Page;
@@ -736,7 +765,11 @@ test('licenses hands the dashboard what the worker hands out', async (t) => {
 	);
 	const many = { ...cheap, INKAN_STRIPE_PRODUCT: 'prod_app,prod_many' };
 	const whole = (await (await get('', auth, many)).json()) as Page;
-	assert.equal(whole.next, 's:sub_unpaid', 'too many prices to ask each one, so the account is read');
+	assert.equal(
+		whole.next,
+		's:sub_unpaid',
+		'too many prices to ask each one, so the account is read'
+	);
 	const lost = await get('?cursor=' + encodeURIComponent('s::price_old'), auth, many);
 	assert.equal(lost.status, 502, 'a read that lost its prices does not end early');
 
@@ -809,7 +842,11 @@ test('a capped key does not change when the license ends', async (t) => {
 	const day = 86400;
 	const left = claims.exp - Date.now() / 1000;
 	assert.ok(left >= 30 * day && left < 31 * day, 'its key lasts 30 days and less than a day more');
-	assert.equal(claims.exp % day, 0, 'the cut is at the end of a day, so the key is the same all day');
+	assert.equal(
+		claims.exp % day,
+		0,
+		'the cut is at the end of a day, so the key is the same all day'
+	);
 
 	const mail = render(bought.key, { ...claims, id: 'cs_1', fp: '', meta: {} }, {}, '', 0);
 	assert.match(mail.text, /It never expires\./);

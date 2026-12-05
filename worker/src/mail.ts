@@ -163,8 +163,11 @@ function linked(text: string): string {
 	let out = '';
 	let last = 0;
 	for (const found of text.matchAll(linkable)) {
-		// The full stop after a link is the end of the sentence.
-		const match = found[0].replace(/[.,;:!?)]+$/, '');
+		// Trailing punctuation and an unopened ) belong to the sentence.
+		let match = found[0];
+		while (/[.,;:!?]$/.test(match) || (match.endsWith(')') && unopened(match))) {
+			match = match.slice(0, -1);
+		}
 		const isLink = match.startsWith('https://');
 		const href = isLink ? match : 'mailto:' + match;
 		const label = isLink ? match.slice('https://'.length).replace(/\/$/, '') : match;
@@ -173,6 +176,10 @@ function linked(text: string): string {
 		last = found.index + match.length;
 	}
 	return out + escape(text.slice(last));
+}
+
+function unopened(text: string): boolean {
+	return text.split(')').length > text.split('(').length;
 }
 
 function escape(value: string): string {
