@@ -30,8 +30,8 @@ github.com/mizuchilabs/inkan/license v0.4.0 h1:9HH5H7EUj/lDEU/7Yj9rFUJvWbdMXIxle
 github.com/mizuchilabs/inkan/license v0.4.0/go.mod h1:2kuxX41PqVb0fOLO/Y0Zqwt52MhKglDvmj7rwtgH1fU=
 github.com/mizuchilabs/kata v0.2.1 h1:5mcuCcVn2t7sVuBG5P3W0d1s3C4Cl9KH6asgpC9bIxk=
 github.com/mizuchilabs/kata v0.2.1/go.mod h1:9aRhM446S48WX+1pe4HT7hU8CJ7g90ykbR5EEsfweGA=
-github.com/mizuchilabs/nushi v0.4.1 h1:J9TEStjFXNQfCfd9JlWJ/JjsqiW0dM3g2NKFgw8c4lE=
-github.com/mizuchilabs/nushi v0.4.1/go.mod h1:1K+EVvKRzKpE5eFbydwrLoRVtOO/c78+kOmOcZfBIwk=
+github.com/mizuchilabs/nushi v0.5.0 h1:g/nX5XvDSk6TPma74HF24+jCA6S1rcZ4qXBB49o6+W8=
+github.com/mizuchilabs/nushi v0.5.0/go.mod h1:1K+EVvKRzKpE5eFbydwrLoRVtOO/c78+kOmOcZfBIwk=
 github.com/mizuchilabs/sqlite-schema-diff v0.3.7 h1:9Tr2yS5SgHw5yoRfKn7ExC0IEaWNX3PmcdqYV7ql3/E=
 github.com/mizuchilabs/sqlite-schema-diff v0.3.7/go.mod h1:54WbRBWSQXIiVnIDd1+8R7oEdEGrrgMh19QEf6azRbY=
 github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=

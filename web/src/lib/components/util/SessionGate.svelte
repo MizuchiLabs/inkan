@@ -41,7 +41,9 @@
 		<Empty.Content>
 			{#if session.data.mode === 'oidc'}
 				<!-- A page load, the browser goes to the provider and comes back. -->
-				<Button href={signInUrl} data-sveltekit-reload>Sign in</Button>
+				<Button href={signInUrl} data-sveltekit-reload autofocus>
+					Continue to {session.data.oidc_host}
+				</Button>
 			{:else}
 				<form onsubmit={submit} class="w-full">
 					<Field.Group>

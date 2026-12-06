@@ -23,7 +23,11 @@ import { listProducts } from './generated/sdk.gen';
 export type { CheckResult, License, LicenseFields, Product } from './generated/types.gen';
 
 // nushi serves the session routes in front of the API, so they are not in the OpenAPI spec.
-export type Session = { mode: 'none' | 'password' | 'oidc'; signed_in: boolean };
+export type Session = {
+	mode: 'none' | 'password' | 'oidc';
+	signed_in: boolean;
+	oidc_host?: string;
+};
 
 const sessionUrl = '/api/session';
 
