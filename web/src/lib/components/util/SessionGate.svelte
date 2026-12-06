@@ -46,6 +46,8 @@
 				</Button>
 			{:else}
 				<form onsubmit={submit} class="w-full">
+					<!-- Password managers file a login under its username. -->
+					<input type="text" autocomplete="username" value="inkan" hidden readonly />
 					<Field.Group>
 						<Field.Field data-invalid={signIn.isError ? true : undefined}>
 							<Field.Label for="password">Password</Field.Label>
