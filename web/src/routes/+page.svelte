@@ -64,10 +64,10 @@
 		});
 	});
 	const counts = $derived.by(() => {
-		const n: Record<LicenseState, number> = { active: 0, ending: 0, expired: 0 };
+		const n: Record<LicenseState, number> = { active: 0, past_due: 0, ending: 0, expired: 0 };
 		for (const l of matching) n[stateOf(l)]++;
-		// Ending soon is still active, its own tile just narrows it down.
-		n.active += n.ending;
+		// Past due and ending soon are still active, their own tiles just narrow it down.
+		n.active += n.past_due + n.ending;
 		return n;
 	});
 	const shown = $derived(
@@ -75,11 +75,11 @@
 			? matching
 			: matching.filter((l) => {
 					const state = stateOf(l);
-					return state === stateFilter || (stateFilter === 'active' && state === 'ending');
+					return state === stateFilter || (stateFilter === 'active' && state !== 'expired');
 				})
 	);
 
-	const filters = ['all', 'active', 'ending', 'expired'] as const;
+	const filters = ['all', 'active', 'past_due', 'ending', 'expired'] as const;
 </script>
 
 <div class="flex flex-col gap-6">
@@ -87,7 +87,7 @@
 		<div>
 			<h1 class="text-2xl font-black tracking-tight">Licenses</h1>
 			<p class="text-sm text-muted-foreground">
-				Ending soon comes first, then whatever runs out next.
+				Past due comes first, then ending soon, then whatever runs out next.
 			</p>
 		</div>
 		{#if products.length > 0}
@@ -135,7 +135,7 @@
 				}
 				variant="tile"
 				size="tile"
-				class="grid grow basis-68 grid-cols-2 content-start items-stretch"
+				class="grid grow basis-52 content-start items-stretch"
 				aria-label="Filter by status"
 			>
 				{#each filters as f (f)}
@@ -146,7 +146,7 @@
 							{/if}
 							{f === 'all' ? 'All' : stateLabel[f]}
 						</span>
-						<span class="font-mono text-3xl font-medium tracking-tight">
+						<span class="font-mono text-lg font-medium tracking-tight">
 							{f === 'all' ? matching.length : counts[f]}
 						</span>
 					</ToggleGroup.Item>

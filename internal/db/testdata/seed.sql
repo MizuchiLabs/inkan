@@ -6,7 +6,7 @@ VALUES
   (1, 'My App', 'MYAPP', 'pro', 'PflHossu9+rs1nOWDD2gw3ThJvb1gM9jsYq9gUnqqWveB95P+IIk3/JzxdK4GoUwZYH4igBn0j2fZxk2jKt5Ug=='),
   (2, 'Other App', 'OTHER', 'solo', 'qBvmEnQiTlMrvrrrr8GV0pLRPVSNj8jBwR9eI6+KNdv8fH0D2PeQsWdcLTchVFroLoOEKN5sdr1yp3TAJVefeQ==');
 
--- 48 licenses, a few run out, a few end soon, every sixth never expires.
+-- 48 licenses, a few run out, one ends soon, every sixth never expires.
 WITH RECURSIVE
   n (i) AS (
     SELECT 1

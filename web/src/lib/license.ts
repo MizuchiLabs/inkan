@@ -1,18 +1,20 @@
 import type { License } from '#lib/api/queries.js';
 
 const DAY = 86_400_000;
-const ENDING_DAYS = 30;
+const ENDING_DAYS = 7;
 
-export type LicenseState = 'active' | 'ending' | 'expired';
+export type LicenseState = 'active' | 'past_due' | 'ending' | 'expired';
 
 export const stateLabel: Record<LicenseState, string> = {
 	active: 'Active',
+	past_due: 'Past due',
 	ending: 'Ending soon',
 	expired: 'Expired'
 };
 
 export const stateDot: Record<LicenseState, string> = {
 	active: 'bg-success',
+	past_due: 'bg-destructive',
 	ending: 'bg-warning',
 	expired: 'bg-muted-foreground/50'
 };
@@ -33,11 +35,12 @@ export function stateOf(license: License, now = Date.now()): LicenseState {
 	if (!license.expires_at) return 'active';
 	const left = new Date(license.expires_at).getTime() - now;
 	if (left <= 0) return 'expired';
+	if (license.status === 'past_due') return 'past_due';
 	if (!license.renews && left < ENDING_DAYS * DAY) return 'ending';
 	return 'active';
 }
 
-const rank: Record<LicenseState, number> = { ending: 0, active: 1, expired: 2 };
+const rank: Record<LicenseState, number> = { past_due: 0, ending: 1, active: 2, expired: 3 };
 
 export function byAttention(a: License, b: License): number {
 	const now = Date.now();

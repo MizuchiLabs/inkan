@@ -105,7 +105,11 @@
 					copyLabel="Copy key"
 					seal={product?.public_key}
 				>
-					Signed from the fields below. It is the same key every time, nothing is stored.
+					{#if license.source === 'manual'}
+						Signed from the fields below. It is the same key every time, nothing is stored.
+					{:else}
+						The key the worker handed out at the last sync.
+					{/if}
 				</CopyBlock>
 
 				<dl class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
