@@ -7,17 +7,17 @@ require (
 	github.com/go-chi/httplog/v3 v3.5.0
 	github.com/mizuchilabs/inkan/license v0.4.0
 	github.com/mizuchilabs/kata v0.2.1
-	github.com/mizuchilabs/nushi v0.5.0
+	github.com/mizuchilabs/nushi v0.6.1
 	github.com/mizuchilabs/sqlite-schema-diff v0.3.10
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.16.3
+	github.com/urfave/cli/v3 v3.17.0
 	github.com/vearutop/statigz v1.5.0
 	modernc.org/sqlite v1.64.0
 )
 
 require (
 	github.com/andybalholm/brotli v1.3.0 // indirect
-	github.com/coreos/go-oidc/v3 v3.21.0 // indirect
+	github.com/coreos/go-oidc/v3 v3.22.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/go-chi/chi/v5 v5.5.0 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
