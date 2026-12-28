@@ -10,7 +10,7 @@ require (
 	github.com/mizuchilabs/nushi v0.6.1
 	github.com/mizuchilabs/sqlite-schema-diff v0.3.10
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.17.0
+	github.com/urfave/cli/v3 v3.17.1
 	github.com/vearutop/statigz v1.5.0
 	modernc.org/sqlite v1.64.0
 )
