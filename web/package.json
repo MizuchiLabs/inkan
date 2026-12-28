@@ -22,8 +22,8 @@
 		"lint:fix": "oxlint --fix && eslint . --fix && tailwint --fix"
 	},
 	"dependencies": {
-		"@fontsource-variable/jetbrains-mono": "^5.3.0",
-		"@fontsource/zen-kaku-gothic-new": "^5.3.1"
+		"@fontsource-variable/jetbrains-mono": "^6.0.0",
+		"@fontsource/zen-kaku-gothic-new": "^6.0.0"
 	},
 	"devDependencies": {
 		"@hey-api/openapi-ts": "^0.99.0",
