@@ -17,7 +17,7 @@
 		"@react-email/ui": "6.11.23",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
-		"tsx": "4.23.16",
+		"tsx": "4.23.18",
 		"typescript": "7.0.2"
 	}
 }
